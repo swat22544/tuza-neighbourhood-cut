@@ -1,0 +1,154 @@
+version: "v0.4"
+
+project:
+  name: "Bipartite cuts and edge-disjoint triangle packings in dense graphs"
+  description: >-
+    For a finite simple graph with n vertices and m edges satisfying
+    16 m² ≥ 3 n⁴, we prove that there are a two-colouring and a packing
+    of edge-disjoint triangles such that the number of monochromatic
+    edges is at most twice the size of the packing. Deleting these edges
+    makes the graph bipartite. The result gives a sufficient condition
+    for Tuza's inequality. It covers the density corollary of Theorem A
+    of Meng and Liu. The unrestricted conjecture is outside the claim.
+  authors: ["Yilong Meng", "Kailin Liu"]
+  responsible_maintainers: ["Yilong Meng"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35", "05C70"]
+
+sources:
+  - title: "Triangle covers in split graphs via maximum exterior packings"
+    authors: ["Yilong Meng", "Kailin Liu"]
+    type: "paper"
+    id: "https://github.com/swat22544/tuza-split-graphs/blob/2c916d3ff87884cf98774b6b4e8b52c2f870d869/paper/manuscript.pdf"
+    location: "Manuscript dated 17 December 2026, Section 7, Theorem A, density corollary"
+    relationship: "formalizes"
+    note: >-
+      The recorded claim concerns arbitrary finite simple graphs under the
+      stated density hypothesis. Only this corollary is compared here.
+  - title: "Making a K_4-free graph bipartite"
+    authors: ["Benny Sudakov"]
+    type: "paper"
+    id: "https://arxiv.org/abs/0706.4101"
+    location: "Proof of Lemma 2.3"
+    relationship: "adapts"
+    note: >-
+      The full neighbourhood cut is replaced by a cut with a tunable
+      sampling probability. No K_4-free hypothesis is needed for this step.
+  - title: "A sufficient condition for Tuza’s inequality from the density of the residual graph"
+    authors: ["Casibus Perplexis"]
+    type: "other"
+    id: "https://github.com/Ovidio1988/Erdos-167-Tuza/blob/44b710c944b04a76dced10cbf7e87af0311cdb5a/DENSE.md"
+    location: "AI-assisted working note, 16 December 2026, proof of the residual density criterion"
+    relationship: "adapts"
+    note: >-
+      Colouring triples by the sum of distinct vertex labels modulo n
+      partitions the triangles into at most n packings. The present cut
+      uses a different density threshold.
+  - title: "A conjecture on triangles of graphs"
+    authors: ["Zsolt Tuza"]
+    type: "paper"
+    id: "https://doi.org/10.1007/BF01787705"
+    location: "Graphs and Combinatorics 6 (1990), 373–380"
+    relationship: "background"
+  - title: "Sharp bounds for decomposing graphs into edges and triangles"
+    authors: ["Adam Blumenthal", "Bernard Lidický", "Yanitsa Pehova", "Florian Pfender", "Oleg Pikhurko", "Jan Volec"]
+    type: "paper"
+    id: "https://arxiv.org/abs/1909.11371v3"
+    location: "Theorem 5"
+    relationship: "background"
+    note: >-
+      The decomposition theorem gives a stronger density range for
+      sufficiently large order. We neither assume it nor claim priority.
+
+related_formalizations:
+  - id: "https://github.com/swat22544/tuza-split-graphs/tree/2c916d3ff87884cf98774b6b4e8b52c2f870d869/supplement/Lean"
+    relationship: "adapts"
+    note: >-
+      The larger accompanying Lean development contains the earlier
+      neighbourhood cut and cyclic packing argument. This repository
+      includes its own complete proof for the selected theorem and uses
+      triangle vertex sets directly in the witness.
+  - id: "https://github.com/jtraverso/tuza-norin-sun-palomar/tree/ff6cb41ea764a0e308badfa88495d7c4a1aa6f5c/tuza"
+    relationship: "adapts"
+    note: >-
+      Some basic graph definitions and lemmas are adapted from Juan Pablo
+      Traverso Gianini's Apache-2.0 SplitResidual and ResidualGraph modules.
+      The large-clique split graph theorem is not used as an assumption.
+
+status:
+  scope: >-
+    One unconditional implication for dense finite simple graphs. No lower
+    bound on n is assumed. A colour class may be empty. The project does
+    not certify the full paper, the power estimate or Tuza's conjecture
+    for all split graphs. Novelty is unknown.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex and parallel agents developed the arguments, wrote Lean,
+        performed computational checks, prepared the research manuscript
+        and adapted the formalization to this stand-alone statement and proof.
+      prompting_notes: >-
+        The research project sought sufficient conditions for triangle
+        covers in split graphs and Lean proofs of these conditions.
+        This submission isolates the general dense graph consequence.
+    - method: "agent"
+      models: ["DeepSeek Flash", "Qwen3.8-27B"]
+      framework: "DeepSeek Harness and local inference"
+      tool_setup: >-
+        Exploratory proof suggestions and small-case checks in the larger
+        research project. These systems are not part of the proof checker.
+    - method: "agent"
+      models: ["Gemini 4 Neon Extra"]
+      framework: "Antigravity CLI"
+      tool_setup: >-
+        Automated review of selected mathematical text in the manuscript,
+        including Section 7. It did not certify this Lean project.
+  spend_usd: "not tracked"
+  notes: >-
+    Human direction included problem selection, the requested proof scope
+    and release decisions. AI assistance extended to mathematics, code,
+    verification tasks and exposition. No independent human referee report
+    is claimed.
+
+fidelity:
+  divergences: >-
+    Lean exhibits a packing explicitly. The maximum formulation is
+    equivalent because the family of possible packings is finite.
+    The proof uses deterministic rounding of vertex weights to implement
+    the cut bound. The degree-square variant and split graph applications
+    in the manuscript are outside the selected claim.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex", "Gemini 4 Neon Extra (selected manuscript text only)"]
+  notes: >-
+    Codex checked the statement and its correspondence with the density
+    corollary. The separate Gemini review concerned manuscript excerpts.
+    No human verification of this port, peer review or prior registry
+    approval is asserted.
+
+alignment:
+  namespace: "TuzaSplit.RootThree"
+  statements:
+    - source: "Section 7, Theorem A, density corollary"
+      lean: "TuzaSplit.RootThree.bipartize"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        A triangle is a set of three vertices forming a clique. Two distinct
+        triangles are edge-disjoint precisely when they share at most one
+        vertex. The cut counts edges whose two endpoints have equal colours.
+
+acknowledgements: >-
+  Lean and Mathlib. The related formalizations and the mathematical sources
+  above supplied code, context and proof ideas as indicated.

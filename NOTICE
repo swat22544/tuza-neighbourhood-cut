@@ -1,0 +1,35 @@
+Bipartite cuts and edge-disjoint triangle packings in dense graphs
+Yilong Meng and Kailin Liu
+
+Lean source provenance
+
+Challenge.lean states the density corollary of Theorem A in Section 7 of
+Triangle covers in split graphs via maximum exterior packings (17 December
+2026). Its statement uses only Mathlib notions and supplies a packing
+witness directly. Solution.lean is a standalone adaptation of the
+accompanying Lean proofs in BiasedCut, NeighbourScore, ResidualCount,
+ResidualDensity and RootThree. The proof selects a largest cyclic class of
+vertex triples in place of the original maximum-packing interface.
+
+Parts of Solution.lean are adapted from Juan Pablo Traverso Gianini's
+Apache-2.0 project at revision ff6cb41ea764a0e308badfa88495d7c4a1aa6f5c.
+The namespace TuzaSplit.SplitResidual retains the elementary edge sets
+cliqueEdges and pure, the definition internal, and mem_internal_pair.
+The namespace TuzaSplit.ResidualGraph retains triangleEdges and
+triangleEdges_triple. The surrounding split-graph material was removed
+and imports, scopes and section parameters adjusted.
+https://github.com/jtraverso/tuza-norin-sun-palomar/tree/ff6cb41ea764a0e308badfa88495d7c4a1aa6f5c/tuza
+
+The Lean source is distributed under the Apache License, Version 2.0.
+See LICENSE for its terms. This notice concerns code only. No rights
+over the articles or referenced repositories are asserted here.
+
+Mathematical background
+
+The neighbourhood calculation extends the argument in the proof of
+Lemma 2.3 of Benny Sudakov, Making a K_4-free graph bipartite.
+https://arxiv.org/abs/0706.4101
+
+The sum-of-labels colouring follows Casibus Perplexis, A sufficient
+condition for Tuza's inequality from the density of the residual graph.
+https://github.com/Ovidio1988/Erdos-167-Tuza/blob/44b710c944b04a76dced10cbf7e87af0311cdb5a/DENSE.md
